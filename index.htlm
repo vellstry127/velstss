@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Выжить в Кёнигсберге: от штурма до Калининграда</title>
+<style>
+:root{color-scheme:dark;--bg:#0a0a0b;--c:#151517;--ink:#f2f2f2;--mut:#9b9ba1;--acc:#e03131;--ln:#2a2a2e}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,"Segoe UI",Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px 16px 60px}
+h1,h2,.big{font-family:inherit;line-height:1.3}
+h1{font-size:1.8rem;font-weight:800;margin:18px 0 8px}h2{font-size:1.2rem;font-weight:700;margin:10px 0}
+.lead{color:var(--mut);border-left:4px solid var(--acc);padding-left:12px}.cnt{color:var(--mut);font-size:.9rem;margin:14px 0 0}
+.top{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}
+.bar{display:flex;gap:5px;height:8px}.bar i{display:block;height:100%;background:var(--ln);border-radius:4px;overflow:hidden}.bar b{display:block;height:100%;background:var(--acc)}
+.meta{font-size:.85rem;color:var(--mut);margin:4px 0}.chips{display:flex;gap:6px;overflow-x:auto}
+.chip{flex:none;font-size:.8rem;padding:4px 10px;border:1px solid var(--ln);background:var(--c);color:var(--ink);border-radius:14px;cursor:pointer}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+button{font:inherit;cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pri{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 20px;margin:10px 8px 0 0}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--c);border:1px solid var(--ln);border-radius:8px;padding:9px 12px;margin:6px 0}
+label.opt{justify-content:flex-start;cursor:pointer}.opt button{margin-left:4px;background:var(--ln);color:var(--ink);border:0;border-radius:4px}
+input[type=checkbox]{accent-color:var(--acc)}
+.card{background:var(--c);border:1px solid var(--ln);border-radius:8px;padding:4px 16px 8px;margin:14px 0}
+.fb{border-left:4px solid var(--mut);background:var(--c);border-radius:6px;padding:8px 14px;margin:12px 0}.fb.bad{border-color:var(--acc)}
+.fb>b{font-size:1.05rem}.fb.bad>b{color:var(--acc)}
+.rv{list-style:none;padding:0;margin:8px 0}.rv li{padding:5px 0;border-top:1px solid var(--ln)}.rv .n{color:var(--mut)}
+.rv .t{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin-right:8px}.rv li:not(.n) .t{color:var(--acc)}
+.fb ol{padding-left:20px;margin:6px 0}
+.big{font-size:2.6rem;font-weight:800;color:var(--acc);margin:6px 0}select,input[type=text]{font:inherit;padding:6px;max-width:55%;background:var(--bg);color:var(--ink);border:1px solid var(--ln);border-radius:6px}
+</style></head><body><main id="app"></main>
+<script>
+const D=[
+{n:"Штаб",i:"Апрель 1945 года. Крепость Кёнигсберг в Восточной Пруссии вот-вот падёт. Сначала разберитесь, кто принимал решения.",q:[
+{k:"cast",q:"Кто связан со штурмом Кёнигсберга и судьбой города? Отметьте всех.",o:[["А. М. Василевский",1,"маршал, руководил штурмом"],["О. фон Ляш",1,"комендант, подписал капитуляцию"],["И. Д. Черняховский",1,"командовал 3-м Белорусским фронтом, погиб в феврале 1945"],["М. И. Калинин",1,"в 1946 году его именем назвали город"],["Ф. Паулюс",0,"Сталинград, 1943"],["Г. К. Жуков",0,"в апреле 1945 командовал на берлинском направлении"],["М. И. Кутузов",0,"война 1812 года"],["Л. А. Говоров",0,"Ленинградский фронт"]]},
+{k:"tf",q:"Штурмом Кёнигсберга руководил маршал А. М. Василевский.",a:1,e:"Он возглавил 3-й Белорусский фронт в феврале 1945 года."},
+{k:"tf",q:"В апреле 1945 года 3-м Белорусским фронтом ещё командовал Черняховский.",a:0,e:"Черняховский погиб в феврале, фронт принял Василевский."},
+{k:"tf",q:"Гитлер заочно приговорил коменданта Ляша к смерти.",a:1,e:"Так отреагировали на капитуляцию города."}]},
+{n:"Штурм",i:"6–9 апреля 1945 года. Немцы готовились к долгой осаде, но город пал за считаные дни.",q:[
+{k:"tf",q:"Штурм Кёнигсберга шёл с 6 по 9 апреля 1945 года.",a:1,e:"Комендант согласился капитулировать вечером 9 апреля."},
+{k:"tf",q:"Кёнигсберг продержался дольше, чем окружённая под Сталинградом армия Паулюса.",a:0,e:"Под Сталинградом бои шли около двух месяцев, здесь — 3–4 дня."},
+{k:"tf",q:"Авиация в штурме не участвовала.",a:0,e:"Бомбардировщики и штурмовики действовали вместе с тысячами орудий."},
+{k:"tf",q:"Не все сложили оружие 9 апреля: башня «Дона» сдалась 10 апреля.",a:1,e:"Гарнизон башни — около 500 человек."},
+{k:"pick",q:"Что обеспечило быстрый успех штурма?",o:[["Мощная артиллерийская и авиационная подготовка",1],["Обход фортов и их блокирование ротами и батальонами",1],["Штурмовые группы сапёров и огнемётчиков",1],["Отсутствие у города укреплений",0],["Трёхкратное превосходство в живой силе",0]],e:"Город был мощной крепостью, а перевеса в людях почти не было: решили организация и огневая мощь."},
+{k:"num",q:"Сколько суток (считая 6 и 9 апреля) длился штурм?",a:4,e:"6, 7, 8 и 9 апреля — четыре дня."}]},
+{n:"Хронология",i:"Крепость взята, но что с ней делать? Выстройте события и разберитесь в понятиях.",q:[
+{k:"order",q:"Расставьте события 1945 года по порядку.",o:["Начало Восточно-Прусской операции (январь)","Гибель Черняховского (февраль)","Штурм Кёнигсберга (6–9 апреля)","Потсдамская конференция (июль — август)"]},
+{k:"match",q:"Соотнесите термин и значение.",o:[["Фольксштурм","народное ополчение Германии конца войны"],["Форт","укреплённый опорный пункт в кольце обороны"],["Огневой вал","огонь артиллерии, за разрывами которого идёт пехота"],["Капитуляция","прекращение сопротивления и сдача победителю"],["Переселенцы","граждане СССР, направленные осваивать область"]]},
+{k:"order",q:"Расставьте события 1946–1947 годов по порядку.",o:["Образование Кёнигсбергской области (7 апреля 1946)","Постановление о переселении колхозников (9 июля 1946)","Первый эшелон из Брянской области (23 августа 1946)","Приказ о переселении немцев (октябрь 1947)"]},
+{k:"tf",q:"По решению Потсдамской конференции северная часть Восточной Пруссии перешла под управление СССР.",a:1,e:"Решение приняли летом 1945 года."},
+{k:"tf",q:"В июле 1946 года область переименовали в Калининградскую в честь М. И. Калинина.",a:1,e:"До этого она называлась Кёнигсбергской."}]},
+{n:"Люди в руинах",i:"1945–1947 годы. Среди развалин остались десятки тысяч немцев, а рядом уже селились советские люди.",q:[
+{k:"tf",q:"После штурма в области остались десятки тысяч мирных немцев.",a:1,e:"По разным оценкам, от 100 до 150 тысяч человек."},
+{k:"tf",q:"Немцы и советские переселенцы жили рядом до 1948 года.",a:1,e:"Такого соседства победителей и побеждённых больше нигде не было."},
+{k:"tf",q:"В 1946 году в Калининграде выходила газета на немецком языке «Neue Zeit».",a:1,e:"Работали и школы для немецких детей."},
+{k:"tf",q:"Неработающие немцы получали продовольствие наравне с переселенцами.",a:0,e:"Власти сами докладывали, что снабжения у них нет, люди истощены."},
+{k:"tf",q:"Для немецких детей работали школы с преподаванием на немецком.",a:1,e:"Это было в 1946–1947 годах."},
+{k:"pick",q:"Какие факты объясняют катастрофическое положение немцев в 1947 году?",o:[["Город и жильё были разрушены войной",1],["Неработающие не получали продовольственного снабжения",1],["Люди остались без средств к существованию",1],["Продовольствие вывозили в Великобританию",0],["Им запретили жить в городе с первого дня",0]],e:"К 1947 году власти докладывали в Москву о голоде и росте преступности."}]},
+{n:"Заселение",i:"Пустеющую область нужно было срочно заселить. Что решило государство?",q:[
+{k:"pick",q:"Что верно про постановление Совмина СССР от 9 июля 1946 года?",o:[["Им начато массовое заселение сельской местности",1],["Предусмотрено переселить 12 тысяч семей колхозников",1],["Семьи ехали из 23 областей и автономных республик",1],["Переселяли только военных",0],["Переселение из Москвы запрещено",0]]},
+{k:"tf",q:"Первый эшелон из Брянской области прибыл 23 августа 1946 года на станцию Гумбиннен (ныне Гусев).",a:1,e:"Первыми приехали около ста семей."},
+{k:"tf",q:"Кёнигсбергская область образована в составе РСФСР указом от 7 апреля 1946 года.",a:1,e:"Указ издал Президиум Верховного Совета СССР."},
+{k:"tf",q:"Больше всего переселенцев 1946–1950 годов приехало из Москвы, Смоленской и Ленинградской областей.",a:1,e:"Поток шёл из центральных и северо-западных областей."}]},
+{n:"Цена решений",i:"1947–1948 годы. Совместная жизнь закончилась переселением немцев. Проверьте цифры сами.",q:[
+{k:"tf",q:"Переселение немцев шло с октября 1947 по октябрь 1948 года.",a:1,e:"Первый эшелон ушёл 22 октября 1947 года, последний — 21 октября 1948 года."},
+{k:"tf",q:"Немцев вывозили в Советскую зону оккупации Германии.",a:1,e:"Решение принял Совет министров СССР в октябре 1947 года."},
+{k:"num",q:"Переселено 102 125 немцев на 48 эшелонах. Сколько человек в среднем ехало в одном эшелоне? Округлите до целых.",a:2128,t:2,e:"102 125 : 48 ≈ 2127,6."},
+{k:"num",q:"Из 102 125 переселённых мужчин было 17 521, женщин — 50 982. Сколько остальных?",a:33622,e:"102 125 − 17 521 − 50 982 = 33 622."},
+{k:"tf",q:"К концу 1948 года большая часть немцев была переселена.",a:1,e:"В области остались в основном советские граждане."}]}
+];
+const $=s=>document.querySelector(s),A=$("#app");
+let st;try{st=JSON.parse(localStorage.getItem("kgd"))}catch(e){}
+st=st||{v:"start",s:0,i:0,r:{}};st.o=st.o||{};st.p=st.p||{};
+let ord,ordk,md,mk;
+const sv=()=>{try{localStorage.setItem("kgd",JSON.stringify(st))}catch(e){}};
+const N=D.reduce((a,d)=>a+d.q.length,0),sc=()=>Object.values(st.r).reduce((a,b)=>a+b,0),cnt=()=>Object.keys(st.r).length;
+const sh=a=>{let b;do{b=a.slice().sort(()=>Math.random()-.5)}while(b.join()==a.join());return b};
+const P=s=>st.o[s]||(st.o[s]=sh(D[s].q.map((_,i)=>i)));
+const ri=()=>P(st.s)[st.i];
+const OP=(k,n)=>st.p[k]||(st.p[k]=sh([...Array(n).keys()]));
+function nav(){const seg=D.map((d,j)=>{const a=d.q.filter((_,i)=>st.r[j+"-"+i]!==undefined).length;return `<i style="flex:${d.q.length}"><b style="width:${a/d.q.length*100}%"></b></i>`}).join("");
+return `<div class="top"><div class="bar">${seg}</div><div class="meta">Выполнено ${cnt()} из ${N} · Баллы ${sc()}</div><div class="chips">`+D.map((d,j)=>`<button class="chip${st.v=="q"&&st.s==j?" on":""}" onclick="go(${j})">${j+1}. ${d.n}</button>`).join("")+`<button class="chip${st.v=="fin"?" on":""}" onclick="st.v='fin';sv();R()">Итог</button></div></div>`}
+function go(j){st.v="q";st.s=j;const f=P(j).findIndex(r=>st.r[j+"-"+r]===undefined);st.i=f<0?0:f;sv();R()}
+function cont(){const j=D.findIndex((d,j)=>d.q.some((_,i)=>st.r[j+"-"+i]===undefined));go(j<0?0:j)}
+function start(){A.innerHTML=`<h1>Выжить в Кёнигсберге: от штурма до Калининграда</h1><p class="lead">Апрель 1945 года: за три дня пал город-крепость. Дальше начинается другая история: как жили и выживали в руинах немцы и советские переселенцы. Пройдите 6 этапов и 30 заданий.</p><div class="card"><b>Авторский комментарий</b><p>Тема соединяет финал Великой Отечественной войны и первые мирные годы региона. Школьники знают даты побед, но редко представляют, что было с городом и людьми после. Цель тренажёра: связать хронологию, персоналии и последствия.</p></div><button class="pri" onclick="cont()">${cnt()?"Продолжить":"Начать"}</button>`}
+function fb(x,k){if(x.k=="tf")return "Правильный ответ: "+(x.a?"верно.":"неверно.");
+if(x.k=="cast"||x.k=="pick")return `<ul class="rv">`+OP(k,x.o.length).map(j=>{const o=x.o[j];return `<li class="${o[1]?"":"n"}"><span class="t">${o[1]?"верно":"неверно"}</span>${o[0]}${o[2]?" — "+o[2]:""}</li>`}).join("")+"</ul>";
+if(x.k=="order")return "<ol>"+x.o.map(t=>`<li>${t}</li>`).join("")+"</ol>";
+if(x.k=="match")return `<ul class="rv">`+x.o.map(o=>`<li><b>${o[0]}</b> — ${o[1]}</li>`).join("")+"</ul>";
+return "Ответ: "+x.a.toLocaleString("ru")+"."}
+function q(){const d=D[st.s],ix=ri(),x=d.q[ix],k=st.s+"-"+ix,r=st.r[k];
+let h=nav()+(st.i==0?`<p class="lead">${d.i}</p>`:"")+`<p class="cnt">Этап ${st.s+1}, задание ${st.i+1} из ${d.q.length}</p><h2>${x.q}</h2>`;
+if(r===undefined){
+if(x.k=="tf")h+=`<button class="pri" onclick="chk(1)">Верно</button><button class="pri" onclick="chk(0)">Неверно</button>`;
+else if(x.k=="cast"||x.k=="pick")h+=OP(k,x.o.length).map(j=>`<label class="opt"><input type="checkbox" value="${j}"> ${x.o[j][0]}</label>`).join("")+`<button class="pri" onclick="chk()">Проверить</button>`;
+else if(x.k=="order"){if(ordk!=k){ord=sh(x.o);ordk=k}h+=ord.map((t,j)=>`<div class="opt"><span>${t}</span><span><button onclick="mv(${j},-1)">▲</button><button onclick="mv(${j},1)">▼</button></span></div>`).join("")+`<button class="pri" onclick="chk()">Проверить</button>`}
+else if(x.k=="match"){if(mk!=k){md=sh(x.o.map(o=>o[1]));mk=k}h+=x.o.map((o,j)=>`<div class="opt"><b>${o[0]}</b><select id="m${j}"><option value="">выберите</option>${md.map(m=>`<option>${m}</option>`).join("")}</select></div>`).join("")+`<button class="pri" onclick="chk()">Проверить</button>`}
+else h+=`<input id="nv" type="text" inputmode="decimal" placeholder="Ответ"><button class="pri" onclick="chk()">Проверить</button>`;
+}else h+=`<div class="fb ${r?"ok":"bad"}"><b>${r?"Верно":"Не совсем"}</b> ${fb(x,k)}${x.e?`<p>${x.e}</p>`:""}</div><button class="pri" onclick="nx()">Дальше</button>`;
+A.innerHTML=h}
+function mv(j,d){const t=j+d;if(t<0||t>=ord.length)return;[ord[j],ord[t]]=[ord[t],ord[j]];q()}
+function chk(a){const ix=ri(),x=D[st.s].q[ix],k=st.s+"-"+ix;let ok;
+if(x.k=="tf")ok=a==x.a;
+else if(x.k=="cast"||x.k=="pick"){const c=[...document.querySelectorAll(".opt input:checked")].map(e=>+e.value);ok=x.o.every((o,j)=>!!o[1]==c.includes(j))}
+else if(x.k=="order")ok=ord.join("|")==x.o.join("|");
+else if(x.k=="match")ok=x.o.every((o,j)=>$("#m"+j).value==o[1]);
+else{const v=parseFloat(($("#nv").value||"").replace(/\s/g,"").replace(",","."));ok=Math.abs(v-x.a)<=(x.t||0)}
+st.r[k]=ok?1:0;sv();q()}
+function nx(){const d=D[st.s];if(st.i+1<d.q.length)st.i++;else if(st.s+1<D.length){st.s++;st.i=0}else st.v="fin";sv();R()}
+function fin(){A.innerHTML=nav()+`<h2>Итоги</h2><p class="big">${sc()} из ${N}</p>`+D.map((d,j)=>{let s=0;d.q.forEach((_,i)=>s+=st.r[j+"-"+i]||0);return `<div class="opt"><span>${j+1}. ${d.n}</span><b>${s} / ${d.q.length}</b></div>`}).join("")+`<div class="card"><b>Историческая справка</b><p>С 6 по 9 апреля 1945 года войска 3-го Белорусского фронта под руководством маршала А. М. Василевского штурмом взяли Кёнигсберг. Летом 1945 года Потсдамская конференция передала северную часть Восточной Пруссии под управление СССР, в 1946 году здесь образовали область, а город стал Калининградом. До 1948 года в разрушенном городе жили вместе оставшиеся немцы и советские переселенцы, а в 1947–1948 годах немцев переселили в Советскую зону оккупации Германии.</p></div><button class="pri" onclick="rs()">Пройти заново</button><p>Любой этап можно открыть в меню вверху.</p>`}
+function rs(){if(confirm("Сбросить прогресс?")){st={v:"start",s:0,i:0,r:{},o:{},p:{}};sv();R()}}
+function R(){window.scrollTo(0,0);st.v=="start"?start():st.v=="fin"?fin():q()}
+R();
+</script></body></html>
